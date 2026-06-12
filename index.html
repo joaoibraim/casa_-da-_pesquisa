@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa da Pesquisa</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+    
+    <!--HOME-->
+    <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Particles.js com Casa da Pesquisa</title>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <style>
+    /* Reset básico e full height */
+    body, html { margin: 0; height: 100%; font-family: Arial, sans-serif; }
+
+    /* Estilos da seção home */
+    .home {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    /* Estilo das partículas */
+    #particles-js {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* ===== MENU LATERAL ===== */
+    .menu-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background-color: #333;
+      color: white;
+      padding: 10px 15px;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      z-index: 20;
+      border-radius: 5px;
+    }
+
+    .menu-btn:hover {
+      background-color: #e7b202;
+    }
+
+    .menu-lateral {
+      position: fixed;
+      left: -250px;
+      top: 0;
+      width: 250px;
+      height: 100%;
+      background-color: #222222;
+      padding-top: 60px;
+      transition: 0.3s;
+      z-index: 15;
+    }
+
+    .menu-lateral a {
+      display: block;
+      padding: 15px;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .menu-lateral a:hover {
+      background-color: #e7b202;
+    }
+
+    .menu-lateral .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 25px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .menu-lateral .close-btn:hover {
+      color: red;
+    }
+
+    /* Seções */
+    section {
+      padding: 20px;
+      margin-top: 10px;
+    }
+
+    .image img {
+      width: 470px; /* Ajuste o tamanho conforme necessário */
+      height: auto; /* Mantém a proporção */
+    }
+    
+  </style>
+</head>
+<body>
+
+  <!-- Botão de abrir menu -->
+  <button class="menu-btn" onclick="abrirMenu()">☰ Menu</button>
+
+  <!-- Menu Lateral -->
+  <div id="menuLateral" class="menu-lateral">
+    <button class="close-btn" onclick="fecharMenu()">×</button>
+    <a href="#about">Sobre Nós</a>
+    <a href="#Clientes">Nossos Clientes</a>
+    <a href="#Equipe">Nossa Equipe</a>
+    <a href="#Serviços">Nossos Serviços</a>
+    <a href="#footer-col">Contato</a>
+  </div>
+
+  <!-- Seção home -->
+  <section class="home" id="home">
+    <!-- Partículas JS -->
+    <div id="particles-js"></div>
+
+    <!-- Conteúdo principal -->
+    <div class="image">
+      <img src="imagens/logo-2.png" alt="logo">
+    </div>
+  </section>
+
+  
+
+  <!-- JavaScript para o menu lateral -->
+  <script>
+    function abrirMenu() {
+      document.getElementById("menuLateral").style.left = "0";
+    }
+
+    function fecharMenu() {
+      document.getElementById("menuLateral").style.left = "-250px";
+    }
+  </script>
+
+  <script>
+    // Inicialização do Particles.js
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 170, density: { enable: true, value_area: 800 } },
+        color: { value: "#ffffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } },
+        size: { value: 3, random: true, anim: { enable: true, speed: 40 } },
+        line_linked: { enable: true, distance: 150, color: "#00baff", opacity: 0.4, width: 1 },
+        move: { enable: true, speed: 6, random: true, out_mode: "out" }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: "repulse" },
+          onclick: { enable: true, mode: "push" }
+        }
+      },
+      retina_detect: true,
+      background: {
+        color: "#ffffff"
+      }
+    });
+  </script>
+
+  <script>
+    // Função de rolagem suave
+    document.querySelectorAll('.menu-lateral a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault(); // Impede o comportamento padrão do link
+        const targetId = this.getAttribute('href').substring(1); // Pega o ID da seção
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        fecharMenu
+      });
+    });
+  </script>
+<script>
+  document.querySelectorAll('.menu-lateral a').forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault(); 
+      const targetId = this.getAttribute('href'); 
+      const targetSection = document.querySelector(targetId); 
+
+      if (targetSection) {
+        window.scrollTo({
+          top: targetSection.offsetTop, 
+          behavior: 'smooth' 
+        });
+      }
+
+      fecharMenu(); // 
+    });
+  });
+</script>
+<script>
+  document.querySelectorAll('.menu-lateral a').forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault(); // 
+      const targetId = this.getAttribute('href'); // 
+      const targetSection = document.querySelector(targetId); 
+
+      if (targetSection) {
+        window.scrollTo({
+          top: targetSection.offsetTop, 
+          behavior: 'smooth' 
+        });
+      }
+
+      fecharMenu(); // Fecha o menu após o clique
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+    
+    <! -- SOBRE/ABOUT -->
+    <section class="about" id="about">
+      <h1 class="heading"><span>Sobre</span> nós</h1>
+
+      <div class="row"> 
+      <div class="image">
+        <img src="imagens/quem-somos.jpg"alt="sobre nós">
+      </div>
+
+      <div class="content">
+        <h3>A Casa da Pesquisa é sinônimo de excelência!</h3>
+        <p>Desde 1993, fornecendo pesquisas de alto nível e análises detalhadas para embasar decisões com precisão e confiança. Atuando em todo o Brasil, com sede em Campinas-SP.</p>
+        <p>Conduzimos nossos estudos com integridade, utilizando a tecnologia como aliada para extrair a essência dos dados com honestidade e precisão. Ao longo dos anos, construímos uma ampla rede de parceiros em diversos setores, garantindo excelência e confiabilidade em nossos resultados.
+        </p>
+        <p>Nossos clientes nos procuram em busca de performance, visando superar expectativas e impulsionar seus produtos inovadores além do esperado.</p>
+      </div>
+    </section>
+
+
+    <! --NOSSOS CLIENTES -->
+    <section class="Clientes" id="Clientes">
+      <h1 class="heading"><span>Nossos</span> clientes</h1>
+    
+      <div class="box-container">
+        <div class="box">
+          <img src="imagens/takasago.png" alt="takasago">
+        </div>
+    
+        <div class="box">
+          <img src="imagens/jaguar.png" alt="jaguar">
+        </div>
+
+        <div class="box">
+          <img src="imagens/pizza-hut.jpg" alt="pizza hut">
+        </div>
+
+        <div class="box">
+          <img src="imagens/samar.jpg" alt="samar">
+        </div>
+
+        <div class="box">
+          <img src="imagens/sakata2.jpg" alt="sakata2">
+        </div>
+
+        <div class="box">
+          <img src="imagens/solvi.jpg" alt="solvi">
+        </div>
+
+        <div class="box">
+          <img src="imagens/sapore.jpg" alt="sapore">
+        </div>
+
+        <div class="box">
+          <img src="imagens/ems.png" alt="ems">
+        </div>
+
+        <div class="box">
+          <img src="imagens/sanasa.jpg" alt="sanasa">
+        </div>
+
+        <div class="box">
+          <img src="imagens/3m.png" alt="3m">
+        </div>
+
+        <div class="box">
+          <img src="imagens/dpaschoal.jpg" alt="dpaschoal">
+        </div>
+
+        <div class="box">
+          <img src="imagens/tecam.jpg" alt="tecam">
+        </div>
+
+        <div class="box">
+          <img src="imagens/dotz.png" alt="dotz">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-de-guarulhos.jpg" alt="prefeitura de guarulhos">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-hortolandia.png" alt="prefeitura hortolandia">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-sao-jose-dos-campos.png" alt="prefeitura sao jose dos campos">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-de-campinas.png" alt="prefeitura de campinas">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-paulinia.jpg" alt="prefeitura paulinia">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-ribeirao-preto.png" alt="prefeitura ribeirao">
+        </div>
+
+        <div class="box">
+          <img src="imagens/governo-sergipe.png" alt="governo sergipe">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-de-atibaia.webp" alt="prefeitura de atibaia">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-bragança-paulista.jpg" alt="prefeitura bragança paulista">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-de-pouso-alegre.png" alt="prefeitura de pouso alegre">
+        </div>
+
+        <div class="box">
+          <img src="imagens/prefeitura-de-jundiai.png" alt="prefeitura de jundiai">
+        </div>
+      </div>
+    </section>
+    
+    <! -- Equipe -->
+    
+    <section class="Equipe" id="Equipe">
+      <h1 class="heading">Nossa <span>Equipe</span></h1>
+      <img src="imagens/equipe-4.png" alt="Sandra Regina">
+      <hr> <!-- Linha abaixo da imagem -->
+      <div class="content">
+          <div class="nome">
+              <h3>Carlos Araujo</h3> <!-- Nome -->
+              <div class="info">
+                  <p>Sociologia – Unicamp</p> <!-- Parágrafo 1 -->
+                  <p>Pós em Gestão Estratégica – Geociências Unicamp</p> <!-- Parágrafo 2 -->
+              </div>
+          </div>
+  
+          <div class="nome">
+              <h3>Sandra Santos</h3> <!-- Nome -->
+              <div class="info">
+                  <p>Coordenadora de Projetos</p> <!-- Parágrafo 1 -->
+              </div>
+          </div>
+
+
+          <div class="nome">
+            <h3>Lucas Brenner Pimenta</h3> <!-- Nome -->
+            <div class="info">
+                <p>Diretor Comercial</p> <!-- Parágrafo 1 -->
+            </div>
+        </div>
+      </div>
+  </section>
+  
+  
+  <! -- REVIEW E AVALIAÇOES -->
+
+  <section class="Serviços" id="Serviços">
+    <h1 class="heading"><span>Nossos Serviços</span></h1>
+
+    <div class="carousel">
+        <button class="prev" onclick="mudarSlide(-1)">&#10094;</button>
+
+        <div class="carousel-container">
+            <div class="slide">
+                <h3>Pesquisa Qualitativa</h3>
+                <p>Analisamos a percepção dos consumidores de forma profunda.</p>
+            </div>
+            <div class="slide">
+                <h3>Pesquisa Quantitativa</h3>
+                <p>Coletamos dados estatísticos para embasar decisões estratégicas.</p>
+            </div>
+            <div class="slide">
+                <h3>Pesquisa de Mercado</h3>
+                <p>Ajudamos a entender as tendências do seu setor.</p>
+            </div>
+            <div class="slide">
+                <h3>Pesquisa de Satisfação</h3>
+                <p>Medimos a satisfação dos seus clientes para melhorias contínuas.</p>
+            </div>
+        </div>
+
+        <button class="next" onclick="mudarSlide(1)">&#10095;</button>
+        <button class="prev" onclick="mudarSlide(-1)">&#10094;</button>
+    </div>
+
+  
+</section>
+
+<!-- Adicione o JavaScript no final do corpo da página -->
+<script>
+let slideIndex = 0;
+
+function mudarSlide(direction) {
+    const slides = document.querySelectorAll(".slide");
+    const totalSlides = slides.length;
+ 
+    slideIndex += direction;
+
+    if (slideIndex >= totalSlides) {
+        slideIndex = 0; // Volta ao primeiro slide
+    } else if (slideIndex < 0) {
+        slideIndex = totalSlides - 1; // Vai para o último slide
+    }
+
+    const offset = -slideIndex * 100;
+    document.querySelector(".carousel-container").style.transform = `translateX(${offset}%)`;
+}
+
+// Troca automática a cada 5 segundos
+setInterval(() => {
+    mudarSlide(1);
+}, 5000);
+</script>
+
+<!-- FOOTER E RODAPÉ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-col">
+      <h4>Casa da Pesquisa</h4>
+      <p>Desde 1993, fornecendo pesquisas de alto nível e análises detalhadas para embasar decisões com precisão e confiança.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Endereço</h4>
+      <div class="social-links">
+        <p><i class="fas fa-map-marker-alt"></i> Rua Conceição, Sala 301 - Campinas, SP</p>
+      </div>
+      
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>Email: sandra.casadapesquisa@gmail.com </p>
+      <p> 
+        <a href="https://wa.me/5519991225858" target="_blank">
+          <i class="fab fa-whatsapp"></i> (19) 99122-5858
+        </a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Casa da Pesquisa. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+
+    
+    
+
+  </body>
+</html>
